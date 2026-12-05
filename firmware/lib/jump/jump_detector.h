@@ -9,7 +9,7 @@
 struct JumpConfig {
   uint32_t readyStableUs = 300000;  // so lange muss man ruhig stehen, bevor gemessen wird
   uint32_t minFlightUs = 100000;    // kuerzere Unterbrechungen = Prellen der Folie (~1 cm)
-  uint32_t maxFlightUs = 1000000;   // laengere = von der Matte gestiegen (~1,2 m)
+  uint32_t maxFlightUs = 1115000;   // laengere = von der Matte gestiegen (1,115 s = 152,5 cm = 60 in)
   uint32_t landingLockUs = 300000;  // nach der Landung: Prellen ignorieren
 };
 

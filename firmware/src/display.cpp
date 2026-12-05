@@ -36,18 +36,24 @@ void displayMessage(const char* line1, const char* line2) {
   oled.display();
 }
 
-void displayJump(float heightCm, uint32_t flightMs, float bestCm, uint16_t count) {
+void displayResult(float heightCm, float heightInch, uint32_t flightMs, float bestCm, bool newBest) {
   if (!ok) return;
   oled.clearDisplay();
-  oled.setTextSize(3);
-  oled.setCursor(0, 4);
+  oled.setTextSize(3);  // 24 px hoch
+  oled.setCursor(0, 0);
   oled.printf("%.1f", heightCm);
   oled.setTextSize(2);
   oled.print(" cm");
-  oled.setTextSize(1);
-  oled.setCursor(0, 36);
-  oled.printf("Flug %lu ms", static_cast<unsigned long>(flightMs));
-  oled.setCursor(0, 50);
-  oled.printf("Best %.1f cm  #%u", bestCm, count);
+  oled.setCursor(0, 28);  // 16 px hoch
+  oled.printf("%.1f in", heightInch);
+  oled.setTextSize(1);  // 8 px hoch
+  oled.setCursor(0, 46);
+  if (newBest) {
+    oled.printf("%lums  NEUER BEST!", static_cast<unsigned long>(flightMs));
+  } else {
+    oled.printf("%lums  Best %.1fcm", static_cast<unsigned long>(flightMs), bestCm);
+  }
+  oled.setCursor(0, 56);
+  oled.print("Taste = neuer Sprung");
   oled.display();
 }

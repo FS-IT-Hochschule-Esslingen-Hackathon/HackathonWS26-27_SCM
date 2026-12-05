@@ -23,9 +23,28 @@ Format pro Eintrag: Datum/Uhrzeit, wer, was, warum, Ergebnis.
 - **Build-Problem:** PlatformIO-Erstinstallation aus Git Bash scheitert
   („MSys/Mingw is not supported“). In VS Code bzw. PowerShell bauen.
 
+- **Erster Hardware-Test (ca. 22 Uhr)** mit zwei Kabeln statt Matte, Mitschnitt über den
+  Serial Monitor:
+  - Taster setzte die Serie ständig zurück → Taster löst jetzt nur noch einmal pro Druck aus
+    (Flanke statt Pegel).
+  - Diagnose-Ausgaben eingebaut (`[matte]`, `[status]`, `[taster]`). Ergebnis: Die Kabel
+    **prellen stark**, bis zu ca. 60 Wechsel innerhalb von 10 ms. Der Puffer mit 32 Einträgen
+    hätte dabei Wechsel verlieren können.
+  - Lösung: Entprellung mit 10 ms Ruhezeit. Als Zeitpunkt zählt der **erste** Wechsel einer
+    Prell-Serie, dadurch bleibt die Flugzeit genau.
+  - Danach: 6 von 6 kurzen Trennungen als Sprung erkannt, z. B. 440,9 ms → 23,8 cm
+    (nachgerechnet: 9,81 · 0,4409² / 8 = 0,238 m). Trennungen über 1 s werden korrekt verworfen.
+
+- **Neuer Ablauf (Wunsch des Teams):** Nach jedem Sprung bleibt das Ergebnis stehen und die
+  Messung ist gesperrt, bis der Taster gedrückt wird. So kann niemand versehentlich das
+  Ergebnis überschreiben. Anzeige zusätzlich in inch, Bestwert bleibt über Resets erhalten.
+  Getestet: 9 Sprünge, Sperre ignorierte 15 Kontaktwechsel, Bestwert korrekt.
+- **Obergrenze auf 60 inch** angehoben: maximale Flugzeit 1,115 s statt 1 s
+  (t = √(8h/g) mit h = 1,524 m).
+
 ## Offene Punkte
 
-- [ ] Auf Hardware testen (zwei Kabel als Matten-Ersatz)
+- [x] Auf Hardware testen (zwei Kabel als Matten-Ersatz)
 - [ ] Kontaktmatte bauen und mit Multimeter prüfen
 - [ ] Messreihe gegen Handy-Zeitlupe (240 fps): Abweichung in cm notieren
 - [ ] Kamera: farbigen Marker erkennen, Hüfthöhe messen
