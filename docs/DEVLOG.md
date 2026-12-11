@@ -42,9 +42,32 @@ Format pro Eintrag: Datum/Uhrzeit, wer, was, warum, Ergebnis.
 - **Obergrenze auf 60 inch** angehoben: maximale Flugzeit 1,115 s statt 1 s
   (t = √(8h/g) mit h = 1,524 m).
 
+## 05.–10.12.2026 (Werkelwoche)
+
+- **Kontaktmatte gebaut:** zwei Kartonplatten mit Aluminiumkontakten auf den Innenseiten,
+  Schaumstoff als Abstandshalter (Entwurf: gekreuzte Alustreifen, ca. 1–2 mm Abstand),
+  Anschluss per Krokodilklemmen an D0/GND. Aufbau auf Breadboard mit OLED, Taster und XIAO.
+- **Praxistest auf der fertigen Matte** (Video): beidbeiniger Sprung, Anzeige
+  **33,6 cm / 13,2 in** und „NEUER BEST!“. Belegt die Funktion, noch nicht die Genauigkeit.
+
+## 11.12.2026 (Abgabe)
+
+- **Marktrecherche:** Chronojump, Just Jump, VERT, Powereact Jump Gate und My Jump Lab
+  verglichen (Preise am 11.12.2026). Ergebnis: Das Messprinzip ist nicht neu, unsere Chance ist
+  eine günstige Stand-alone-Lösung für den Breitensport.
+- **Präsentation** (`SCM_Sprungmesser_Praesentation_aktualisiert.pptx`, 12 Folien mit
+  Demo-Video) und **Projektdokumentation** (`SCM_Sprungmesser_Dokumentation_aktualisiert.pdf`,
+  4 Seiten) erstellt und nach `docs/` hochgeladen.
+- README an Präsentation und Doku angepasst (Motivation, Status, Markt, Roadmap, Quellen).
+
 ## Offene Punkte
 
 - [x] Auf Hardware testen (zwei Kabel als Matten-Ersatz)
-- [ ] Kontaktmatte bauen und mit Multimeter prüfen
+- [x] Kontaktmatte bauen
+- [ ] Matte mit Multimeter prüfen und Innenaufbau dokumentieren
 - [ ] Messreihe gegen Handy-Zeitlupe (240 fps): Abweichung in cm notieren
+- [ ] Wiederholbarkeit, Rutschfestigkeit und Haltbarkeit der Matte prüfen
+- [ ] Maximale Flugzeit auch direkt beim Landeereignis prüfen (bisher nur im laufenden
+      Zustand `Airborne`, siehe `jump_detector.cpp`)
 - [ ] Kamera: farbigen Marker erkennen, Hüfthöhe messen
+- [ ] Vereine befragen, Stückliste und Materialkosten kalkulieren
